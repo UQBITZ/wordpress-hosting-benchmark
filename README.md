@@ -1,5 +1,7 @@
 # Benchmark de carregamento WordPress da UQBITZ
 
+[Consultar o relatório público do primeiro ensaio local](https://uqbitz.github.io/wordpress-hosting-benchmark/ensaios/2026-12-01-wordpress-local/)
+
 Este é o medidor que a UQBITZ usa para gravar quatro primeiras visitas à mesma página e comparar seus tempos de carregamento. O código mostra como o Playwright controla o Chromium, quais eventos encerram uma medição e como cada número chega à tela. A UQBITZ produz o ensaio e tem interesse comercial no resultado.
 
 ## Confira o exemplo em um comando
