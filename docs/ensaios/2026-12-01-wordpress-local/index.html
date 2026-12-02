@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#1f3248" />
+    <meta
+      name="description"
+      content="Resultados do ensaio local de 1º de dezembro de 2026. Quatro navegadores, a mesma instalação WordPress e dados abertos para conferência."
+    />
+    <title>Carregamento de um WordPress local · UQBITZ</title>
+    <link rel="stylesheet" href="../../estilo.css" />
+  </head>
+  <body>
+    <a class="skip" href="#conteudo">Ir ao conteúdo</a>
+    <header class="mast">
+      <div class="wrap mast-inner">
+        <a class="brand" href="../../"
+          >UQBITZ <span>Pesquisa de hospedagem</span></a
+        ><a
+          class="code"
+          href="https://github.com/UQBITZ/wordpress-hosting-benchmark"
+          >Código do medidor</a
+        >
+      </div>
+    </header>
+    <main id="conteudo">
+      <section class="hero">
+        <div class="wrap">
+          <a class="back" href="../../">Todos os ensaios</a>
+          <p class="kicker">
+            Ensaio local <span>·</span>
+            <time datetime="2026-12-01">1 de dezembro de 2026</time>
+          </p>
+          <h1>Carregamento de um WordPress local</h1>
+          <p class="lead">
+            Quatro navegadores abriram a mesma página no mesmo Mac. Medimos uma
+            largada simultânea e depois repetimos as visitas, uma por vez. A
+            variação observada é entre acessos à mesma instalação.
+          </p>
+          <div class="meta">
+            <span>23h06min09s a 23h07min25s · horário de São Paulo</span
+            ><span>Chromium com Playwright</span>
+          </div>
+        </div>
+      </section>
+      <div class="wrap report">
+        <section class="block" id="simultanea">
+          <h2>Tomada simultânea</h2>
+          <p>
+            Tempo total de carregamento na largada que aparece no vídeo. Os
+            quatro contextos do navegador compartilharam os recursos do
+            computador.
+          </p>
+          <ul class="cards">
+            <li>
+              <span>Navegador A</span><strong>3,229 <small>s</small></strong>
+            </li>
+            <li>
+              <span>Navegador B</span><strong>2,249 <small>s</small></strong>
+            </li>
+            <li>
+              <span>Navegador C</span><strong>4,261 <small>s</small></strong>
+            </li>
+            <li>
+              <span>Navegador D</span><strong>4,246 <small>s</small></strong>
+            </li>
+          </ul>
+        </section>
+        <section class="block" id="rodadas">
+          <h2>Quatro rodadas sequenciais</h2>
+          <p>
+            Cada célula mostra uma primeira visita em um contexto novo. A ordem
+            de largada mudou a cada rodada. Houve uma pausa mínima de dois
+            segundos entre visitas.
+          </p>
+          <div
+            class="table-scroll"
+            role="region"
+            aria-label="Tempos das rodadas em milissegundos"
+            tabindex="0"
+          >
+            <table>
+              <caption>
+                Tempo total em milissegundos (ms)
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Navegador</th>
+                  <th scope="col">Rodada 1</th>
+                  <th scope="col">Rodada 2</th>
+                  <th scope="col">Rodada 3</th>
+                  <th scope="col">Rodada 4</th>
+                  <th scope="col">Mediana</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Navegador A</th>
+                  <td>319,7</td>
+                  <td>222,3</td>
+                  <td>198,0</td>
+                  <td>212,0</td>
+                  <td class="median">217,15</td>
+                </tr>
+                <tr>
+                  <th scope="row">Navegador B</th>
+                  <td>350,4</td>
+                  <td>205,0</td>
+                  <td>202,1</td>
+                  <td>232,1</td>
+                  <td class="median">218,55</td>
+                </tr>
+                <tr>
+                  <th scope="row">Navegador C</th>
+                  <td>248,3</td>
+                  <td>200,7</td>
+                  <td>204,5</td>
+                  <td>177,5</td>
+                  <td class="median">202,60</td>
+                </tr>
+                <tr>
+                  <th scope="row">Navegador D</th>
+                  <td>191,9</td>
+                  <td>189,7</td>
+                  <td>204,9</td>
+                  <td>192,2</td>
+                  <td class="median">192,05</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="note">
+            <strong>16 de 16 visitas válidas.</strong> A mediana é a média dos
+            dois tempos centrais de cada linha, calculada com os valores
+            originais. A tomada simultânea fica fora desse cálculo.
+          </p>
+        </section>
+        <section class="block" id="metodo">
+          <h2>O que o cronômetro mede</h2>
+          <p>
+            O Playwright observa a navegação até o evento <code>load</code> e
+            aguarda dois segundos sem requisições em andamento. O tempo
+            publicado começa no início da navegação. Termina no que ocorrer por
+            último entre o fim do carregamento, o fim da resposta HTML e o fim
+            das respostas dos recursos observados. Os dois segundos de
+            observação ficam fora do tempo mostrado.
+          </p>
+          <p>
+            O registro identifica o Chromium 147.0.7727.15 e uma área de 1366 ×
+            768 pixels. A coleta antecedeu a publicação do medidor. O commit
+            executado e o hash do pacote WordPress ficaram sem registro nessa
+            sessão.
+          </p>
+          <details>
+            <summary>
+              Quando uma comparação entre hospedagens pode ir ao site?
+            </summary>
+            <p>
+              O protocolo exige pelo menos 20% de diferença na mediana, vantagem
+              em pelo menos 80% das rodadas, intervalos interquartis sem
+              sobreposição e medições em pelo menos três dias, cobrindo horários
+              de pico e fora de pico. O percentual divulgado corresponde ao
+              primeiro quartil das melhorias por rodada. Este ensaio local não
+              mediu provedores.
+              <a
+                href="https://github.com/UQBITZ/wordpress-hosting-benchmark/blob/294734704591db03fdc31ebf72096859d9b18c1e/metricas.yaml"
+                >Consultar os critérios de publicação</a
+              >.
+            </p>
+          </details>
+        </section>
+        <section class="block evidence" id="dados">
+          <h2>Confira os números</h2>
+          <p>
+            O registro reúne os dados da sessão e o SHA-256 de cada arquivo
+            original. Para recalcular as medianas e conferir os 22 arquivos,
+            execute o comando abaixo na raiz do repositório.
+          </p>
+          <div class="links">
+            <a
+              href="https://raw.githubusercontent.com/UQBITZ/wordpress-hosting-benchmark/294734704591db03fdc31ebf72096859d9b18c1e/exemplos/ensaio-local/registro.json"
+              >Abrir registro JSON</a
+            ><a
+              href="https://github.com/UQBITZ/wordpress-hosting-benchmark/tree/294734704591db03fdc31ebf72096859d9b18c1e/exemplos/ensaio-local/originais"
+              >Ver os 22 originais</a
+            ><a
+              href="https://github.com/UQBITZ/wordpress-hosting-benchmark/blob/294734704591db03fdc31ebf72096859d9b18c1e/verificar.mjs"
+              >Ver o verificador</a
+            >
+          </div>
+          <pre><code>node verificar.mjs exemplos/ensaio-local/registro.json exemplos/ensaio-local/originais</code></pre>
+          <p class="note">
+            Os links apontam para a
+            <a
+              href="https://github.com/UQBITZ/wordpress-hosting-benchmark/commit/294734704591db03fdc31ebf72096859d9b18c1e"
+              >versão pública arquivada com os dados</a
+            >.
+          </p>
+        </section>
+      </div>
+    </main>
+    <footer>
+      <div class="wrap">
+        Pesquisa conduzida e publicada pela UQBITZ, empresa de hospedagem com
+        interesse comercial nas comparações.
+      </div>
+    </footer>
+  </body>
+</html>
