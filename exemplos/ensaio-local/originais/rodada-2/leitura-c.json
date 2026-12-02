@@ -1,0 +1,19 @@
+{
+  "provedor": "leitura-c",
+  "url": "http://localhost:8088/",
+  "chromium": "147.0.7727.15",
+  "inicio": "2026-12-02T02:06:40.433Z",
+  "fim": "2026-12-02T02:06:42.674Z",
+  "dados": {
+    "ttfb_ms": 138.30000001192093,
+    "fcp_ms": 188,
+    "lcp_ms": 188,
+    "dom_content_loaded_ms": 191.5,
+    "load_ms": 191.69999998807907,
+    "fully_loaded_ms": 200.69999998807907,
+    "bytes_transferidos": 701865,
+    "requisicoes": 46,
+    "recursos_do_cache": 0
+  },
+  "erro": null
+}

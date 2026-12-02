@@ -1,0 +1,15 @@
+{
+  "name": "uqbitz-bench",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Medição auditável de carregamento de uma página em Chromium com Playwright",
+  "type": "module",
+  "scripts": {
+    "episodio": "bun estudio/episodio.ts",
+    "test": "bun test medicao estudio"
+  },
+  "dependencies": {
+    "playwright": "1.59.1"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,4 @@
+:root { color-scheme: light; font: 100%/1.5 system-ui, sans-serif; }
+body { margin: 0; background: #e9eff2; color: #283b49; }
+main { max-width: 60ch; margin: 10vh auto; padding: 2rem; }
+h1 { font-size: clamp(2rem, 5vw, 4rem); line-height: 1.12; }

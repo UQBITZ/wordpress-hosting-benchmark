@@ -1,0 +1,10 @@
+versao: 1
+
+criterio_publicacao:
+  diferenca_minima_mediana: 0.20
+  vantagem_minima_rodadas: 0.80
+  iqr_sem_sobreposicao: true
+  dias_distintos_minimos: 3
+  cobrir_pico_e_vale: true
+  texto_publicado: "pelo menos X% — X é o 1º quartil das melhoras por rodada"
+  referencia_categoria: mediana dos 3 alvos do mercado

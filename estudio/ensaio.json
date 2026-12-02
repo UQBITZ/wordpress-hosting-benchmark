@@ -1,0 +1,16 @@
+{
+  "titulo": "Quatro navegadores, o mesmo WordPress",
+  "modo": "ensaio",
+  "ponto": "local",
+  "tipo": "wordpress",
+  "metrica": "carregamento_repetido",
+  "serie": "/",
+  "escala_segundos": 1,
+  "artefato_sha256": null,
+  "alvos": [
+    { "provedor": "local", "plano": "docker-wp-apache", "nome": "Navegador A" },
+    { "provedor": "leitura-b", "plano": "docker-wp-apache", "nome": "Navegador B" },
+    { "provedor": "leitura-c", "plano": "docker-wp-apache", "nome": "Navegador C" },
+    { "provedor": "leitura-d", "plano": "docker-wp-apache", "nome": "Navegador D" }
+  ]
+}

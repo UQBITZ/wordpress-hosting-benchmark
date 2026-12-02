@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Episódio de hospedagem · UQBITZ</title>
+<style>
+:root{font-family:Inter,"Helvetica Neue",Arial,sans-serif;color-scheme:dark;background:#2d394e;color:#dbe2eb}
+*{box-sizing:border-box}body{margin:0;height:100dvh;display:flex;flex-direction:column}header{border-bottom:1px solid #53637a;background:#354257;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:9px clamp(14px,2.2vw,36px);flex:none}
+p{margin:0;line-height:1.35}#situacao{font-size:1rem;font-weight:680}#contagem{color:#b8c5d5;font-size:.84rem}#acoes{display:flex;align-items:center;flex-wrap:wrap;gap:8px}button{font:inherit;font-size:.88rem;font-weight:600;white-space:nowrap;padding:8px 13px;color:#dbe2eb;background:#3c4a61;border:1px solid #899bb2;border-radius:7px;cursor:pointer}button:hover:enabled{border-color:#a6cfe0}button:focus-visible{outline:2px solid #9ac7da;outline-offset:2px}#iniciar{color:#2d394e;background:#9ac7da;border-color:#9ac7da}button:disabled{opacity:.5;cursor:wait}iframe{width:100%;flex:1;min-height:0;border:0}button[hidden]{display:none}@media(max-width:650px){header{align-items:flex-start;flex-direction:column;gap:6px}}
+</style>
+<style>
+#ponteiro{position:fixed;left:0;top:0;width:27px;height:33px;z-index:2147483647;pointer-events:none}
+#ponteiro svg{display:block;width:100%;height:100%}
+</style>
+</head>
+<body>
+<header>
+<div aria-live="polite"><p id="situacao">Conectando ao estúdio…</p><p id="contagem"></p></div>
+<div id="acoes"><button type="button" id="alternar" hidden>Ver resumo</button><button type="button" id="baixar" hidden>Baixar registro</button><button type="button" id="iniciar" disabled>Iniciar episódio</button></div>
+</header>
+<iframe title="Painel do episódio" id="painel"></iframe>
+<span id="ponteiro" aria-hidden="true" hidden><svg viewBox="0 0 27 33" focusable="false">
+<path d="M2 2 23 17 14.3 18.4 19.1 28.4 14.1 30.8 9.2 20.6 3.1 27Z" stroke-linejoin="round" stroke-width="2.2" stroke="#101820" fill="#fff"/>
+</svg></span>
+<script>
+const el = id => document.getElementById(id);
+const ponteiro = el('ponteiro');
+function ocultarPonteiro() {
+  ponteiro.hidden = true;
+  document.documentElement.classList.remove('ponteiro-visivel');
+  el('painel').contentDocument?.documentElement?.classList.remove('ponteiro-visivel');
+}
+function acompanharMouse(doc, quadro) {
+  const estilo = doc.createElement('style');
+  estilo.textContent = '.ponteiro-visivel, .ponteiro-visivel * { cursor: none !important }';
+  doc.head.append(estilo);
+  function mover(evento) {
+    if (evento.pointerType !== 'mouse') { ocultarPonteiro(); return; }
+    const area = quadro?.getBoundingClientRect();
+    const x = evento.clientX + (area?.left ?? 0);
+    const y = evento.clientY + (area?.top ?? 0);
+    ponteiro.style.transform = 'translate(' + (x-2) + 'px,' + (y-2) + 'px)';
+    ponteiro.hidden = false;
+    doc.documentElement.classList.add('ponteiro-visivel');
+  }
+  doc.addEventListener('pointermove', mover, {capture:true,passive:true});
+  doc.addEventListener('pointerdown', mover, {capture:true,passive:true});
+  doc.addEventListener('pointerout', e => { if (!e.relatedTarget) ocultarPonteiro(); }, true);
+  doc.addEventListener('pointercancel', ocultarPonteiro, true);
+  doc.addEventListener('keydown', ocultarPonteiro, true);
+}
+acompanharMouse(document);
+window.addEventListener('blur', () => {
+  setTimeout(() => { if (!document.hasFocus()) ocultarPonteiro(); }, 0);
+});
+document.addEventListener('visibilitychange', () => { if (document.hidden) ocultarPonteiro(); });
+let estado, escolhida, chave = '', versaoResumo = '', enviando = false;
+async function atualizarTabela(versao) {
+  versaoResumo = versao;
+  const documento = el('painel').contentDocument;
+  try {
+    const r = await fetch('/episodio/resultado',{cache:'no-store'});
+    if (!r.ok) throw Error();
+    const novo = new DOMParser().parseFromString(await r.text(),'text/html').querySelector('main');
+    if (versaoResumo === versao && documento === el('painel').contentDocument && novo) {
+      documento.querySelector('main')?.replaceWith(novo);
+    }
+  } catch { if (versaoResumo === versao) versaoResumo = ''; }
+}
+function mostrar(s) {
+  if (!estado || s.sessao !== estado.sessao || s.fase !== estado.fase && (s.fase === 'concluido' || s.fase === 'erro')) escolhida = null;
+  estado = s;
+  document.body.dataset.fase = s.fase;
+  const fim = ['concluido','erro'].includes(s.fase);
+  const resumo = escolhida === 'resumo' || (!escolhida && (fim || s.fase === 'rodadas' && s.leituras > 0));
+  const url = resumo ? '/episodio/resultado' : '/visual';
+  const novaChave = s.sessao + '/' + url;
+  const versao = novaChave + '/' + s.leituras + '/' + s.fase;
+  if (chave !== novaChave) {
+    chave = novaChave;
+    versaoResumo = versao;
+    el('painel').src = url + '?sessao=' + encodeURIComponent(s.sessao);
+  } else if (resumo && versaoResumo !== versao && el('painel').contentDocument?.location.pathname === url) {
+    atualizarTabela(versao);
+  }
+  el('situacao').textContent = ({
+    pronto:'Pronto para gravar',
+    tomada:'Tomada ao vivo · quatro navegadores',
+    rodadas:s.rodada?'Rodada '+s.rodada+' de 4'+(s.alvo?' · '+s.alvo:''):'Preparando as visitas individuais',
+    concluido:'Episódio concluído',
+    erro:'Episódio interrompido'
+  })[s.fase];
+  el('contagem').textContent = s.fase === 'pronto' ? 'Uma tomada simultânea e quatro rodadas sequenciais.' :
+    s.leituras+' de 16 visitas sequenciais encerradas'+(s.falhas?' · '+s.falhas+(s.falhas===1?' falha':' falhas')+' na sessão':'');
+  el('alternar').hidden = s.fase === 'pronto' || s.fase === 'tomada';
+  el('alternar').textContent = resumo ? 'Rever tomada' : 'Ver resumo';
+  el('baixar').hidden = !fim;
+  el('iniciar').hidden = !fim && s.fase !== 'pronto';
+  el('iniciar').disabled = enviando;
+  el('iniciar').textContent = fim ? 'Nova gravação' : 'Iniciar episódio';
+}
+el('alternar').onclick = () => { escolhida = el('alternar').textContent === 'Rever tomada' ? 'visual' : 'resumo'; mostrar(estado); };
+el('baixar').onclick = () => {
+  const link = document.createElement('a');
+  link.href = '/episodio/registro?sessao=' + encodeURIComponent(estado.sessao);
+  link.download = '';
+  link.click();
+};
+el('painel').onload = () => {
+  const doc = el('painel').contentDocument;
+  ocultarPonteiro();
+  if (doc) acompanharMouse(doc, el('painel'));
+  if (doc?.location.pathname === '/visual') {
+    const voltar = doc.querySelector('header a[href="/"]');
+    if (voltar) voltar.hidden = true;
+  }
+};
+el('iniciar').onclick = async () => {
+  if (!estado || enviando) return;
+  enviando = true; el('iniciar').disabled = true;
+  try {
+    const r = await fetch('/episodio/iniciar',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({sessao:estado.sessao})});
+    if (!r.ok && r.status !== 409) throw Error();
+  } catch { el('situacao').textContent = 'Falha ao iniciar o episódio.'; }
+  finally { enviando = false; }
+};
+async function acompanhar() {
+  try {
+    const r = await fetch('/episodio/estado',{cache:'no-store'});
+    if (!r.ok) throw Error();
+    mostrar(await r.json());
+  } catch { el('situacao').textContent = 'Conexão com o estúdio interrompida.'; el('iniciar').disabled = true; }
+  setTimeout(acompanhar,400);
+}
+acompanhar();
+</script></body></html>

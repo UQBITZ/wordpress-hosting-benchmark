@@ -1,0 +1,144 @@
+{
+  "schema": "uqbitz-fontes-publicas@1",
+  "commit_origem": "f1b7c28eca6fd2ba2d08066e92aebf4deee658da",
+  "algoritmo": "SHA-256",
+  "escopo": "Seleção do medidor Playwright, do operador do episódio, da configuração e de seus testes. Os hashes de origem identificam arquivos do código-fonte original.",
+  "arquivos": [
+    {
+      "caminho": ".bun-version",
+      "sha256": "bd31e8d9cf8d14a1e9e3fdf3b9f6a524819aed0d1b14627523c6765767c7d8f1",
+      "origem": ".bun-version",
+      "sha256_origem": "bd31e8d9cf8d14a1e9e3fdf3b9f6a524819aed0d1b14627523c6765767c7d8f1"
+    },
+    {
+      "caminho": ".gitignore",
+      "sha256": "88a13bed7c55d1c73392a4244b759ada368af3466cbe03bce751bb6d39414ff2"
+    },
+    {
+      "caminho": "bun.lock",
+      "sha256": "8c28af0314d5e76ff30a4efa67d6af14a793fd1ef142af6699c7453c74fe31c0",
+      "origem": "bun.lock",
+      "sha256_origem": "8c28af0314d5e76ff30a4efa67d6af14a793fd1ef142af6699c7453c74fe31c0"
+    },
+    {
+      "caminho": "estudio/capturar-visual.test.ts",
+      "sha256": "7e46c0027992a75f79ebc5411f3cef7702379dd361895bb201d0883ec5d8236b",
+      "origem": "estudio/capturar-visual.test.ts",
+      "sha256_origem": "7e46c0027992a75f79ebc5411f3cef7702379dd361895bb201d0883ec5d8236b"
+    },
+    {
+      "caminho": "estudio/capturar-visual.ts",
+      "sha256": "fa72ca8c2017fa8297a673334057af505003e08ad115222d9434f90fdcf3ad65",
+      "origem": "estudio/capturar-visual.ts",
+      "sha256_origem": "d80f3e36039fdcdb82c9686015fb8f0c8696c0e8ae12ee0316474c56cfa1532f",
+      "selecao": "Tipos, sincronização, capturarAlvo e capturarGrupo. Apenas imports e entrada CLI independente removidos."
+    },
+    {
+      "caminho": "estudio/coletar.ts",
+      "sha256": "4a1b30ab23753115ede821a40309c56b4299b8f3ab59eff90f039866ecfd70e8",
+      "origem": "estudio/coletar.ts",
+      "sha256_origem": "e2e1e8ae2520f7565244a28dfe9b1cfbfe704af3a3cda97e55b43d4e8da4ca6d",
+      "selecao": "lerOrigens. No ensaio são aceitas origens locais e a medição da campanha mantém o domínio de laboratório autorizado."
+    },
+    {
+      "caminho": "estudio/ensaio.json",
+      "sha256": "d237789c0b1fe47f5c272dc40b6fffc9ed4794449fab350fbd0b1f92bf745d7d",
+      "origem": "estudio/ensaio.json",
+      "sha256_origem": "d237789c0b1fe47f5c272dc40b6fffc9ed4794449fab350fbd0b1f92bf745d7d"
+    },
+    {
+      "caminho": "estudio/episodio-resultado.test.ts",
+      "sha256": "38ea1304dd6e509f8bfa79ff2444d59a5e265709a71a799cec04c50492e89cbe",
+      "origem": "estudio/episodio-resultado.test.ts",
+      "sha256_origem": "38ea1304dd6e509f8bfa79ff2444d59a5e265709a71a799cec04c50492e89cbe"
+    },
+    {
+      "caminho": "estudio/episodio-resultado.ts",
+      "sha256": "54f13b642c652c1a1340bb90c950d5e0d2ce0ccfdbd3153304cd1aa17eb383a6",
+      "origem": "estudio/episodio-resultado.ts",
+      "sha256_origem": "54f13b642c652c1a1340bb90c950d5e0d2ce0ccfdbd3153304cd1aa17eb383a6"
+    },
+    {
+      "caminho": "estudio/episodio.html",
+      "sha256": "3bcad1670dca9ae386cf41258bd345a152403df5172acfd1b0c36e8acc1400fb",
+      "origem": "estudio/episodio.html",
+      "sha256_origem": "f181f25629bbf8b19eb20c840fd608c570863e44e3a67164490dc95ab3b9c6fe",
+      "selecao": "Interface do episódio sem a moldura e o logo de produção da cena OBS."
+    },
+    {
+      "caminho": "estudio/episodio.test.ts",
+      "sha256": "4eb0fbe61712c12bb12c491d5ad35180362e80a6c4cc822ecf36437d312da762",
+      "origem": "estudio/episodio.test.ts",
+      "sha256_origem": "4eb0fbe61712c12bb12c491d5ad35180362e80a6c4cc822ecf36437d312da762"
+    },
+    {
+      "caminho": "estudio/episodio.ts",
+      "sha256": "50b1afc7c49a09c789349a657cf00ef76f785600f0e97d425095da8d5caf3c08",
+      "origem": "estudio/episodio.ts",
+      "sha256_origem": "c63aef31025d8ade32fda5e87b9b7689d4e29d62142463cc1679067eee93a1f0",
+      "selecao": "Operador, coleta, retomada e exportação. Nas duas chamadas a rotasVisuais foi removido o callback que sempre retornava []."
+    },
+    {
+      "caminho": "estudio/piloto.ts",
+      "sha256": "a33ac3e20b11ef6e825ba4bc6c9911d2fb4168d7361551745833cad0f07e7ac9",
+      "origem": "estudio/piloto.ts",
+      "sha256_origem": "df9ccb434be907c9da73adbd7b69751261003b03242b2b11a5bb8d7b07bbab01",
+      "selecao": "viewport, ordemDaRodada, salvar, paginaLimpa"
+    },
+    {
+      "caminho": "estudio/rodada-visual.ts",
+      "sha256": "a99c443844d288e3b95b5f68badf5950da3e380a341b716debe14ba90e45cdc6",
+      "origem": "estudio/rodada-visual.ts",
+      "sha256_origem": "3b7906aa3bd85a656abb1bf39ad3ec7e965f1bb370cf01fe800bde6da432b3aa",
+      "selecao": "Leitura de manifestos e quadros Chromium em rotasVisuais. O episódio oferece replay e inicia a coleta pelo operador."
+    },
+    {
+      "caminho": "estudio/servidor.ts",
+      "sha256": "32293263523a7fbd9d192465c9ef3a190901ff5ac592d2e144f0eaf64b93fb12",
+      "origem": "estudio/servidor.ts",
+      "sha256_origem": "2cb19141b47f552309ac98b7922032e10482b0d56e356cdcdb9cf9b9756409e3",
+      "selecao": "Validação da configuração do episódio. Seleção da home WordPress, do ponto local ou São Paulo e das métricas de carregamento."
+    },
+    {
+      "caminho": "estudio/visual.html",
+      "sha256": "741ccc3c66d9a8735e0280dd5bb31ce36536bccfbdc73459a4775eb3e231b033",
+      "origem": "estudio/visual.html",
+      "sha256_origem": "4ebdf15f0579c57f3c88ae33060fa9f7a0aec83cd06a4b1aca318879effc749d",
+      "selecao": "Replay, relógio e cascata da tomada Playwright. Excluídas as legendas da importação de relatórios externos."
+    },
+    {
+      "caminho": "medicao/registro.ts",
+      "sha256": "71f7600a9e13c74b7e22c9856776ad31a82962ea5df057d9d5122a2627b51e6b",
+      "origem": "medicao/registro.ts",
+      "sha256_origem": "568c6c392b71de145f0297bc66455dadb93a9dd7c8ea3cad7f58a9508ca6bbe0",
+      "selecao": "resumo"
+    },
+    {
+      "caminho": "medicao/visita-repetida.test.ts",
+      "sha256": "ecccc11d108f80d619f04970ea2de9b80931e36492a488a16fa0c3ce2202739e",
+      "origem": "medicao/visita-repetida.test.ts",
+      "sha256_origem": "ecccc11d108f80d619f04970ea2de9b80931e36492a488a16fa0c3ce2202739e"
+    },
+    {
+      "caminho": "medicao/visita-repetida.ts",
+      "sha256": "4383a18d03b7a4a708e0f648081b2798b10f3c317a51397c6139c980472529f2",
+      "origem": "medicao/visita-repetida.ts",
+      "sha256_origem": "04b66fa5af099db0e88037b74c624b7238a52219ad75f2aa42cb1a01d48655e5",
+      "selecao": "TIMEOUT, medir"
+    },
+    {
+      "caminho": "metricas.yaml",
+      "sha256": "59c4febb76810d96d49bcb17330f60d3da1f779496d922175a893648e0deaedc",
+      "origem": "metricas.yaml",
+      "sha256_origem": "53862e82a0eac67d840fc21bfc0829340caab2767f686dca08bf6e433eb035ca",
+      "selecao": "Versão e critérios declarados de publicação. O piloto pontual não qualifica uma alegação comercial."
+    },
+    {
+      "caminho": "package.json",
+      "sha256": "e80d6f4065d6a0823da1196c5148af029ec13b2d847e252229b46151a27fea96",
+      "origem": "package.json",
+      "sha256_origem": "3dcee872b499469440df4be27287af6aff1d827fe0bf3964aeed1ce91dd06976",
+      "selecao": "Dependência e versão originais. Comandos do episódio e dos testes."
+    }
+  ]
+}

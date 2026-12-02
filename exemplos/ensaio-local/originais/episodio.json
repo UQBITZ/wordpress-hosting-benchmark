@@ -1,0 +1,79 @@
+{
+  "schema": "uqbitz-episodio@1",
+  "sessao": "episodio-74sKmi",
+  "fase": "concluido",
+  "rodada": 4,
+  "alvo": "",
+  "leituras": 16,
+  "falhas": 0,
+  "modo": "ensaio",
+  "sonda": "WordPress de ensaio local",
+  "alvos": [
+    {
+      "provedor": "local",
+      "nome": "Navegador A",
+      "plano": "docker-wp-apache"
+    },
+    {
+      "provedor": "leitura-b",
+      "nome": "Navegador B",
+      "plano": "docker-wp-apache"
+    },
+    {
+      "provedor": "leitura-c",
+      "nome": "Navegador C",
+      "plano": "docker-wp-apache"
+    },
+    {
+      "provedor": "leitura-d",
+      "nome": "Navegador D",
+      "plano": "docker-wp-apache"
+    }
+  ],
+  "visual": {
+    "local": 3229.300000011921,
+    "leitura-b": 2248.600000023842,
+    "leitura-c": 4261.300000011921,
+    "leitura-d": 4246.100000023842
+  },
+  "rodadas": [
+    {
+      "numero": 1,
+      "tempos": {
+        "local": 319.69999998807907,
+        "leitura-b": 350.4000000357628,
+        "leitura-c": 248.30000001192093,
+        "leitura-d": 191.89999997615814
+      }
+    },
+    {
+      "numero": 2,
+      "tempos": {
+        "leitura-b": 205,
+        "leitura-c": 200.69999998807907,
+        "leitura-d": 189.69999998807907,
+        "local": 222.30000001192093
+      }
+    },
+    {
+      "numero": 3,
+      "tempos": {
+        "leitura-c": 204.5,
+        "leitura-d": 204.89999997615814,
+        "local": 198,
+        "leitura-b": 202.10000002384186
+      }
+    },
+    {
+      "numero": 4,
+      "tempos": {
+        "leitura-d": 192.19999998807907,
+        "local": 212,
+        "leitura-b": 232.0999999642372,
+        "leitura-c": 177.5
+      }
+    }
+  ],
+  "inicio": "2026-12-02T02:06:09.960Z",
+  "fim": "2026-12-02T02:07:25.150Z"
+}
